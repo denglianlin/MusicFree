@@ -108,11 +108,11 @@
 				4A91F4307E26D645C86A353D /* SplashScreen.storyboard */,
 				13B07FB71A68108700A75B9A /* main.m */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
-				C1A100000000000000000001 /* PhoneSceneDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PhoneSceneDelegate.h; path = MusicFree/PhoneSceneDelegate.h; sourceTree = "<group>"; };
-		C1A100000000000000000002 /* PhoneSceneDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = PhoneSceneDelegate.m; path = MusicFree/PhoneSceneDelegate.m; sourceTree = "<group>"; };
-		C1A100000000000000000003 /* CarSceneDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = CarSceneDelegate.h; path = MusicFree/CarSceneDelegate.h; sourceTree = "<group>"; };
-		C1A100000000000000000004 /* CarSceneDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = CarSceneDelegate.m; path = MusicFree/CarSceneDelegate.m; sourceTree = "<group>"; };
-		C1A100000000000000000005 /* MusicFree.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; name = MusicFree.entitlements; path = MusicFree/MusicFree.entitlements; sourceTree = "<group>"; };
+				C1A100000000000000000001 /* PhoneSceneDelegate.h */,
+				C1A100000000000000000002 /* PhoneSceneDelegate.m */,
+				C1A100000000000000000003 /* CarSceneDelegate.h */,
+				C1A100000000000000000004 /* CarSceneDelegate.m */,
+				C1A100000000000000000005 /* MusicFree.entitlements */,
 		A1B2C3D4E5F64789A0B1C2D4 /* NativeUtils.m */,
 				B2C3D4E5F6A7489A0B1C2D3E5 /* LyricUtil.m */,
 			);
@@ -418,8 +418,8 @@
 			files = (
 				13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
-				C1A100000000000000000012 /* PhoneSceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C1A100000000000000000002 /* PhoneSceneDelegate.m */; };
-		C1A100000000000000000014 /* CarSceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C1A100000000000000000004 /* CarSceneDelegate.m */; };
+				C1A100000000000000000012 /* PhoneSceneDelegate.m in Sources */,
+				C1A100000000000000000014 /* CarSceneDelegate.m in Sources */,
 		A1B2C3D4E5F64789A0B1C2D3 /* NativeUtils.m in Sources */,
 				B2C3D4E5F6A7489A0B1C2D3E4 /* LyricUtil.m in Sources */,
 			);
