@@ -33,7 +33,6 @@
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
-	<!-- Privacy usage descriptions required by iOS. NSLocalNetworkUsageDescription is critical: MusicFree uses the local loopback network (127.0.0.1) to decrypt audio streams. Without it, iOS terminates the app when it accesses local networking, with no crash log. -->
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>MusicFree 需要访问相册，用于选择歌单封面与主题背景图片</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
@@ -60,35 +59,35 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-<key>UIApplicationSceneManifest</key>
-<dict>
-  <key>UIApplicationSupportsMultipleScenes</key>
-  <true/>
-  <key>UISceneConfigurations</key>
-  <dict>
-    <key>CPTemplateApplicationSceneSessionRoleApplication</key>
-    <array>
-      <dict>
-        <key>UISceneClassName</key>
-        <string>CPTemplateApplicationScene</string>
-        <key>UISceneConfigurationName</key>
-        <string>CarPlay</string>
-        <key>UISceneDelegateClassName</key>
-        <string>$(PRODUCT_MODULE_NAME).CarSceneDelegate</string>
-      </dict>
-    </array>
-    <key>UIWindowSceneSessionRoleApplication</key>
-    <array>
-      <dict>
-        <key>UISceneClassName</key>
-        <string>UIWindowScene</string>
-        <key>UISceneConfigurationName</key>
-        <string>Phone</string>
-        <key>UISceneDelegateClassName</key>
-        <string>$(PRODUCT_MODULE_NAME).PhoneSceneDelegate</string>
-      </dict>
-    </array>
-  </dict>
-</dict>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<true/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>CPTemplateApplicationSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>CPTemplateApplicationScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>CarPlay</string>
+					<key>UISceneDelegateClassName</key>
+					<string>CarSceneDelegate</string>
+				</dict>
+			</array>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>Phone</string>
+					<key>UISceneDelegateClassName</key>
+					<string>PhoneSceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 </dict>
 </plist>
