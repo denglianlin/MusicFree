@@ -1,5 +1,7 @@
 // CarPlay 入口：在 index.js 里 import './src/carplay'（仅 iOS 生效）
 // MVP：车机显示当前播放队列，点选切歌并跳到正在播放页。
+// fix6：基于 fix5，模板标题/保底文案带 fix6 标记以区分包新旧；
+// 原生侧已设保底页，本文件成功后替换为队列。
 // fix5：
 // - 不再用 setTimeout 延迟初始化（App 被车机拉起/在后台时 JS 定时器可能不触发）；
 //   改为同步 try/catch 懒加载，失败只吞错、绝不影响手机 UI。
@@ -82,8 +84,10 @@ function initCarPlay() {
     try {
       if (!queueTemplate) {
         queueTemplate = new ListTemplate({
-          title: '播放队列',
-          sections: fallbackSections('正在加载播放队列…'),
+          title: '播放队列 fix6',
+          emptyViewTitleVariants: ['队列为空 fix6'],
+          emptyViewSubtitleVariants: ['先在手机上点一首歌'],
+          sections: fallbackSections('正在加载播放队列… (fix6)'),
           async onItemSelect({ index }: { index: number }) {
             try {
               await TrackPlayer.skip(index);
