@@ -1,23 +1,22 @@
 // CarPlay 入口：在 index.js 里 import './src/carplay'（仅 iOS 生效）
 // MVP：车机显示当前播放队列，点选切歌并跳到正在播放页。
-// fix4：手机端优先——本文件顶层不 import 任何原生库、不执行任何原生调用；
-// 全部初始化延迟到 App 启动后、懒加载、全程 try/catch 吞错，
-// CarPlay 任何失败都绝不影响手机 UI 启动。
-import { Platform, NativeModules } from 'react-native';
+// fix5：
+// - 不再用 setTimeout 延迟初始化（App 被车机拉起/在后台时 JS 定时器可能不触发）；
+//   改为同步 try/catch 懒加载，失败只吞错、绝不影响手机 UI。
+// - 不再用 NativeModules.RNCarPlay 把关静默 return（模块名经核对无误，
+//   但把关一旦误判就永远不初始化）；直接 require 并捕获异常。
+// - 注册 onConnect 后主动 checkForConnection，并轮询 connected 状态兜底
+//   （didConnect 事件可能在 JS 加载前发出而丢失）。
+// - 原生侧 CarSceneDelegate 已先设保底根模板，本文件成功后替换为队列。
+import { Platform } from 'react-native';
 
 if (Platform.OS === 'ios') {
-  // 延迟初始化：等手机 UI 先起来，CarPlay 慢一点没关系
-  setTimeout(() => {
-    try {
-      initCarPlay();
-    } catch (e) {}
-  }, 1000);
+  try {
+    initCarPlay();
+  } catch (e) {}
 }
 
 function initCarPlay() {
-  // 原生模块不存在就直接放弃，绝不 require（require 时库会构造单例并调原生方法，可能抛错）
-  if (!NativeModules || !NativeModules.RNCarPlay) return;
-
   let CarPlay: any;
   let ListTemplate: any;
   let NowPlayingTemplate: any;
@@ -37,6 +36,7 @@ function initCarPlay() {
 
   let queueTemplate: any = null;
   let refreshing = false;
+  let rootShown = false;
 
   function fallbackSections(text: string) {
     return [{ header: text, items: [{ text, detailText: '' }] }];
@@ -96,6 +96,7 @@ function initCarPlay() {
         });
       }
       CarPlay.setRootTemplate(queueTemplate, true);
+      rootShown = true;
     } catch (e) {}
     refreshQueue();
   }
@@ -108,7 +109,8 @@ function initCarPlay() {
     });
   } catch (e) {}
 
-  // 初始化时 CarPlay 可能已经连接（从车机点图标拉起 App）：补查一次
+  // 已连接时补触发：构造单例时库已调过一次 checkForConnection，
+  // 但那时回调还没注册；这里再查一次，并轮询兜底事件丢失。
   try {
     if (CarPlay.connected) {
       showRoot();
@@ -117,11 +119,29 @@ function initCarPlay() {
     }
   } catch (e) {}
 
+  let polls = 0;
+  const timer = setInterval(() => {
+    polls += 1;
+    try {
+      if (CarPlay.connected && !rootShown) {
+        showRoot();
+      } else if (!CarPlay.connected && CarPlay.bridge && CarPlay.bridge.checkForConnection) {
+        CarPlay.bridge.checkForConnection();
+      }
+    } catch (e) {}
+    if (polls >= 30) {
+      clearInterval(timer);
+    }
+  }, 2000);
+
   // 队列/当前曲目变化时刷新列表（用事件名字符串，避免命名导入差异）
   try {
     TrackPlayer.addEventListener('playback-active-track-changed', () => {
       try {
-        if (CarPlay.connected) refreshQueue();
+        if (CarPlay.connected) {
+          if (!rootShown) showRoot();
+          else refreshQueue();
+        }
       } catch (e) {}
     });
   } catch (e) {}
